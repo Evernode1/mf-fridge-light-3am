@@ -7,10 +7,13 @@ deterministic: the same bytes on every run.
 """
 import os
 
+# The fridge light names the leftover, the excuse, and who gets blamed.
+
 ENTRY = "I lit up at 3 a.m. on you eating your sister's last birthday cheesecake 'before it went bad' — at breakfast you'll blame the dog, asleep on your feet."
 MAX_CHARS = 160
 
 def main():
+    # Validate the cap before writing, so a bad edit fails loudly.
     assert 1 <= len(ENTRY) <= MAX_CHARS, len(ENTRY)
     out = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out, exist_ok=True)
